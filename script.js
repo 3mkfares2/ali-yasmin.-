@@ -106,6 +106,7 @@ const bgm = $("#bgm");
 const musicBtn = $("#musicBtn");
 
 bgm.src = SITE.audio;
+bgm.load();
 
 const syncMusic = () => {
   musicBtn.classList.toggle("on", !bgm.paused);
@@ -115,10 +116,18 @@ const syncMusic = () => {
 bgm.addEventListener("play", syncMusic);
 bgm.addEventListener("pause", syncMusic);
 
-musicBtn.addEventListener("click", () => {
-  bgm.paused ? bgm.play().catch(() => {}) : bgm.pause();
+musicBtn.addEventListener("click", async () => {
+  if (bgm.paused) {
+    try {
+      await bgm.play();
+    } catch (error) {
+      console.error("Music error:", error);
+      alert("تعذر تشغيل الموسيقى: " + error.message);
+    }
+  } else {
+    bgm.pause();
+  }
 });
-
 /* ===================== التمرير التلقائي ===================== */
 
 const scrollBtn = $("#scrollBtn");
