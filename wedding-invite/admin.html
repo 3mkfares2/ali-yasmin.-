@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الإدارة — ردود الحضور</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<section id="loginView" class="login card">
+  <h1>لوحة الإدارة</h1>
+  <form id="loginForm">
+    <label for="email">البريد الإلكتروني</label>
+    <input id="email" type="email" autocomplete="username" required>
+    <label for="password">كلمة المرور</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <p id="loginMsg" class="msg" role="alert"></p>
+    <button class="btn" type="submit">تسجيل الدخول</button>
+  </form>
+</section>
+
+<section id="dashView" class="dash" hidden>
+  <header><h1>ردود تأكيد الحضور</h1><div><button class="btn ghost" id="refreshBtn">تحديث</button> <button class="btn ghost" id="logoutBtn">تسجيل الخروج</button></div></header>
+  <div class="tools">
+    <input id="search" type="search" placeholder="ابحث عن اسم ضيف">
+    <select id="filter">
+      <option value="all">كل الردود</option>
+      <option value="yes">سيحضر</option>
+      <option value="no">معتذر</option>
+    </select>
+  </div>
+  <p id="stats" class="stats"></p>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>الاسم</th><th>الحالة</th><th>الرسالة</th><th>تاريخ الرد</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <p id="dashMsg" class="msg" role="alert"></p>
+</section>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
