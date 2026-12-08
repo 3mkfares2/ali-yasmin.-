@@ -4,7 +4,7 @@
 
 const SITE = {
   eventStart: "2027-01-03T19:00:00+02:00",
-  audio: "assets/zaffet-alnoor.m4a",
+  audio: "zaffet-alnoor.m4a",
   mapUrl: "https://maps.app.goo.gl/PvEfDdrye2hraa8w7",
   mapEmbed: "https://www.google.com/maps?q=30.0809383,31.3822155&z=17&output=embed",
   debug: true,
